@@ -1,0 +1,40 @@
+To install auth js : `npm install next-auth@beta` for latest version
+
+To generate auth secret on .env.local file : `npx auth secret`
+
+# For Github OAuth
+settings => developer settings (homepageurl : http://localhost:3000) (authorization callback url : http://localhost:3000/api/auth/callback/github)
+
+
+# [...nextauth] why this convention is used?
+- The folder naming convention, [...nextauth], creates a catch-all dynamic route in Next.js. 
+- It's a special syntax that tells Next.js to forward all requests that start with /api/auth/ to a single file inside that folder.
+
+- This means it will match not only /api/auth/signin but also more complex, multi-level paths like:
+
+    /api/auth/signout
+    /api/auth/session
+    /api/auth/callback/github
+    /api/auth/callback/google
+    /api/auth/error
+
+- If you don't put it will only access the standard dynamic route:
+
+    It would match /api/auth/signin
+    It would match /api/auth/session
+    It would not match /api/auth/callback/github because that has two segments (callback and github) after /auth/.
+
+
+
+# Middleware : Is to protect the routes which should not be accesed with login.
+
+
+
+# Adapter : Connects the app to db or BE services, (sequelize, supabase, prisma)
+
+    #prisma : npm i @prisma/client @auth/prisma-adapter prisma
+
+            `npx prisma init` to generate the prisma folder.
+
+
+
